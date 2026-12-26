@@ -1,0 +1,221 @@
+@import "@fontsource-variable/geist";
+@import "tailwindcss";
+
+:root {
+  font-family: "Geist Variable", Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #182033;
+  background: #f8f8fc;
+  font-optical-sizing: auto;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scrollbar-color: #c4b5fd #f1f0f8;
+  scrollbar-width: thin;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgb(237 233 254 / 58%), transparent 34rem),
+    radial-gradient(ellipse at 100% 12%, rgb(224 231 255 / 38%), transparent 30rem),
+    #f8f8fc;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+::placeholder {
+  color: #94a3b8;
+}
+
+::selection {
+  color: #fff;
+  background: #6a38c2;
+}
+
+.page-container {
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+}
+
+.page-title {
+  color: #172033;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.page-description {
+  max-width: 42rem;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.surface-card {
+  border: 1px solid rgb(226 232 240 / 85%);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 16px 42px rgb(30 27 75 / 5%);
+}
+
+.page-enter {
+  animation: page-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+[data-slot="button"] {
+  min-height: 2.5rem;
+  border-radius: 0.75rem;
+  font-weight: 650;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+[data-slot="button"]:not(:disabled):hover {
+  box-shadow: 0 6px 18px rgb(88 51 155 / 13%);
+}
+
+[data-slot="input"] {
+  min-height: 2.75rem;
+  border-color: #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+[data-slot="input"]:focus-visible {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgb(139 92 246 / 13%);
+}
+
+[data-slot="table-container"] {
+  border-radius: 1rem;
+  background-color: #fff;
+  box-shadow: 0 12px 32px rgb(30 27 75 / 5%);
+}
+
+[data-slot="table"] th {
+  background-color: #faf9ff;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-slot="table"] tbody tr {
+  transition: background-color 140ms ease;
+}
+
+[data-slot="table"] tbody tr:hover {
+  background-color: #faf8ff;
+}
+
+.auth-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 14% 20%, rgb(196 181 253 / 42%), transparent 28rem),
+    radial-gradient(ellipse at 88% 82%, rgb(199 210 254 / 42%), transparent 30rem),
+    linear-gradient(135deg, #f8f6ff, #fff 52%, #f5f7ff);
+}
+
+.auth-background::before,
+.auth-background::after {
+  position: absolute;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid rgb(139 92 246 / 10%);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+}
+
+.auth-background::before {
+  top: 8%;
+  left: -9rem;
+  box-shadow: 0 0 0 2rem rgb(139 92 246 / 3%), 0 0 0 4rem rgb(139 92 246 / 2%);
+}
+
+.auth-background::after {
+  right: -9rem;
+  bottom: 4%;
+  box-shadow: 0 0 0 2rem rgb(99 102 241 / 3%), 0 0 0 4rem rgb(99 102 241 / 2%);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(ellipse at 10% 0%, rgb(237 233 254 / 45%), transparent 24rem),
+      #f8f8fc;
+  }
+
+  .page-container {
+    width: min(100% - 1.25rem, 80rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
