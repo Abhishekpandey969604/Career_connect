@@ -3,7 +3,7 @@ const browserHost = window.location.hostname
 const isLocalHost = browserHost === 'localhost' || browserHost === '127.0.0.1'
 const defaultApiUrl = isLocalHost
     ? `http://${browserHost}:8000`
-    : window.location.origin
+    : 'https://career-connect-ddxr.onrender.com'
 const API_BASE_URL = configuredApiUrl || defaultApiUrl
 
 export const USER_API_END_POINT = `${API_BASE_URL}/api/v1/user`
