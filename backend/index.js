@@ -44,6 +44,16 @@ app.use("/api/v1/company", companyRoute);
 app.use("/api/v1/job", jobRoute);
 app.use("/api/v1/application", applicationRoute);
 
+const frontendDirectory = path.resolve(backendDirectory, '../frontend/dist');
+app.use(express.static(frontendDirectory));
+
+// Serve the React app for client-side routes in production.
+app.use((req, res, next) => {
+    if (req.method === 'GET' && req.accepts('html') && !req.path.startsWith('/api/')) {
+        return res.sendFile(path.join(frontendDirectory, 'index.html'));
+    }
+    return next();
+});
 
 
 app.listen(PORT, () => {
