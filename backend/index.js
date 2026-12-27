@@ -4,16 +4,12 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './utils/db.js';
-import dns from 'dns';
 import userRoute from './routes/user.route.js';
 import companyRoute from './routes/company.route.js';
 import jobRoute from './routes/job.route.js';
 import applicationRoute from './routes/application.route.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-// change dns
-dns.setServers(["1.1.1.1", "0.0.0.0"]);
 
 dotenv.config({});
 const app = express();

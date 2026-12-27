@@ -9,8 +9,7 @@
   "scripts": {
     "dev": "nodemon index.js",
     "start": "node index.js",
-    "build": "npm --prefix ../frontend install && npm --prefix ../frontend run build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm --prefix ../frontend install && npm --prefix ../frontend run build"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
