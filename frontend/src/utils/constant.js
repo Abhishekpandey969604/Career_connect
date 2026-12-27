@@ -2,7 +2,7 @@ const configuredApiUrl = import.meta.env.VITE_API_BASE_URL
 const browserHost = window.location.hostname
 const isLocalHost = browserHost === 'localhost' || browserHost === '127.0.0.1'
 const defaultApiUrl = isLocalHost
-    ? `http://${browserHost}:3000`
+    ? `http://${browserHost}:8000`
     : window.location.origin
 const API_BASE_URL = configuredApiUrl || defaultApiUrl
 
