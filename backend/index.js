@@ -10,8 +10,11 @@ import jobRoute from './routes/job.route.js';
 import applicationRoute from './routes/application.route.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import dns from 'node:dns';
 
-dotenv.config({});
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.env') });
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '.env') });
+dns.setServers(['1.1.1.1', '8.8.8.8']);
 const app = express();
 const backendDirectory = path.dirname(fileURLToPath(import.meta.url));
 
